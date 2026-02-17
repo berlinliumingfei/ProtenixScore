@@ -48,6 +48,31 @@ https://github.com/cytokineking/Protenix
 
 ## Quickstart
 
+### Minimal runnable command
+
+If you only want a single command that can run directly after installation:
+
+```bash
+python -m protenixscore score --input ./test_pdbs --output ./score_out --recursive
+```
+
+This scans all test structures in `./test_pdbs`, scores each structure in
+score-only mode, and writes results under `./score_out`.
+
+### Example (with expected outputs)
+
+```bash
+python -m protenixscore score \
+  --input ./test_pdbs/1_PDL1-freebindcraft-2_l141_s788784_mpnn6_model1.pdb \
+  --output ./example_out
+```
+
+After it finishes, you can inspect:
+
+- `./example_out/summary.csv` (aggregate table)
+- `./example_out/1_PDL1-freebindcraft-2_l141_s788784_mpnn6_model1/summary_confidence.json`
+- `./example_out/1_PDL1-freebindcraft-2_l141_s788784_mpnn6_model1/full_confidence.json`
+
 After installing (and activating the environment if you used conda), validate
 the installation using the included test PDBs (single file):
 
